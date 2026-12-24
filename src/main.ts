@@ -152,25 +152,10 @@ const projectList = `
     ${projects.map(project).join("")}
   </ul>`;
 
-const paperYears = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
-
 const paperList = `
-  <div class="space-y-12">
-    ${paperYears
-      .map(
-        (y) => `
-      <div>
-        <div class="mb-6 flex items-center gap-4">
-          <span class="text-xl tabular-nums text-neutral-500">${y}</span>
-          <span class="h-px flex-1 bg-neutral-300"></span>
-        </div>
-        <ul class="space-y-10">
-          ${papers.filter((p) => p.year === y).map(paper).join("")}
-        </ul>
-      </div>`,
-      )
-      .join("")}
-  </div>`;
+  <ul class="space-y-10">
+    ${papers.map(paper).join("")}
+  </ul>`;
 
 const jobList = `
   <ul class="space-y-6">
@@ -224,7 +209,7 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <main class="space-y-16">
       ${section("about", "About", about)}
       ${section("projects", "Projects", projectList)}
-      ${section("research", "Research", paperList)}
+      ${section("research", "Selected Publications", paperList)}
       ${section("experience", "Experience", jobList)}
     </main>
   </div>`;

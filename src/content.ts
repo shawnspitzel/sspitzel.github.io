@@ -108,11 +108,10 @@ export const papers: Paper[] = [
     title: "On the Safety of Graph Representation Learning",
     authors:
       "Xiaoguang Guo, Zehong Wang, Ziming Li, **Shawn Spitzel**, Soonwoo Kwon, Tianyi Ma, Yanfang Ye, Chuxu Zhang",
-    venue: "International Conference on Learning Representations (ICLR), 2027 · under review",
+    venue: "International Conference on Learning Representations (ICLR), 2027",
     year: 2026,
     image: "papers/grl-safety.png",
-    summary:
-      "A benchmark testing twelve graph learning methods, from DeepWalk to graph foundation models, across five safety axes. No model is safest across the board.",
+    summary: "",
     href: "https://arxiv.org/abs/2605.06576",
     code: "https://github.com/GXG-CS/GRL-Safety",
   },
@@ -124,7 +123,7 @@ export const papers: Paper[] = [
     year: 2026,
     image: "papers/stem-gnn.png",
     summary:
-      "A frozen GNN can't be accurate, shift-robust, and stable all at once. STEM-GNN routes inputs through tokenized experts to better balance all three.",
+        "",
     href: "https://arxiv.org/abs/2602.09258",
     code: "https://github.com/GXG-CS/STEM-GNN",
   },
