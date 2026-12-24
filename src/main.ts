@@ -2,15 +2,17 @@ import "./style.css";
 import { profile, projects, papers, experience, calligraphy } from "./content";
 import everpureLogo from "./icons/everpure.svg?raw";
 import githubLogo from "./icons/github.svg?raw";
+import linkedinLogo from "./icons/linkedin.svg?raw";
+import emailLogo from "./icons/email.svg?raw";
 import iexLogo from "./icons/iex-box.svg?raw";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const link = (href: string | undefined, text: string) =>
-  href
-    ? `<a href="${esc(href)}" class="underline decoration-neutral-400 underline-offset-4 hover:decoration-current">${esc(text)}</a>`
-    : esc(text);
+const linkIcons: Record<string, string> = { GitHub: githubLogo, LinkedIn: linkedinLogo, Email: emailLogo };
+
+const iconLink = (href: string, label: string) =>
+  `<a href="${esc(href)}" aria-label="${esc(label)}" title="${esc(label)}" class="text-neutral-500 hover:text-moss-dark [&>svg]:size-5">${linkIcons[label]}</a>`;
 
 const proseLogos: Record<string, string> = { everpure: everpureLogo, iex: iexLogo };
 
@@ -205,11 +207,11 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <!-- ${calligraphyMark("right")} -->
   <div class="mx-auto max-w-[60.5rem] px-6 py-16 sm:py-24">
     <header class="mx-auto mb-16 max-w-[46rem]">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-        <h1 class="text-3xl font-medium tracking-tight text-neutral-950">${esc(profile.name)}</h1>
-        <p class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          ${profile.links.map((l) => link(l.href, l.label)).join("")}
-          ${link(`mailto:${profile.email}`, "Email")}
+      <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <h1 class="flex items-center gap-3 text-3xl font-medium tracking-tight text-neutral-950">${esc(profile.name)}<img src="computer.png" alt="" width="38" height="37" class="mt-0.5 h-6 w-auto"></h1>
+        <p class="flex gap-5">
+          ${profile.links.map((l) => iconLink(l.href, l.label)).join("")}
+          ${iconLink(`mailto:${profile.email}`, "Email")}
         </p>
       </div>
       <p class="mt-1 text-lg text-neutral-500">${esc(profile.tagline)}</p>
