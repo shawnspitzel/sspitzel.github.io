@@ -38,32 +38,37 @@ export type Job = {
 
 export const profile = {
   name: "shawn spitzel",
-  tagline: "prev swe intern @ everpure",
+  tagline: "computer science student at uconn",
   email: "shawnspitzel@gmail.com",
   about: [
-  "fourth-year cs + math student at the university of connecticut, interested in systems & virtualization.",
-"previously interned at **everpure** {everpure}on the modern virtualization org (kubernetes, go). currently apart of the **minds** (machine intelligence & data science) lab, researching graph foundational model safety.",
+  "fourth-year cs + math student at the university of connecticut, interested in writing high-performance software.",
+"i will be working at **iex** {iex}this summer on the options exchange team (c++). previously interned at **everpure** {everpure}on the modern virtualization org (kubernetes, go, c++).",
+"i was also previously apart of the **minds** (machine intelligence & data science) lab, researching graph foundational model safety.",
   ],
   interests: [
     {
       label: "technical interests",
       items: [
-        { text: "high performance computing", sub: ["parallel comp, optimization"] },
+        // { text: "high performance computing", sub: ["parallel comp, optimization"] },
+        "systems programming",
         // "programming languages & compilers",
-        { text: "operating systems", sub: ["virtualization, security"] },
-        "lllms & agentic frameworks",
-                
-       "database systems" 
+        // { text: "operating systems", sub: ["virtualization, security"] },
+        "graph machine learning",
+       "databases & file systems" 
       ],
     },
     {
       label: "non-technical interests",
-      items: ["music theory & production", "basketball", "art & animation" ],
+      items: ["music production", "basketball", "art & 3d animation" ],
+    },
+    {
+      label: "currently learning",
+      items: ["computer networking", "linux ebpf", "agentic security"],
     },
   ],
   links: [
-    { label: "GitHub", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "GitHub", href: "https://github.com/shawnspitzel" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/shawn-spitzel-b16b47298" },
 
   ] satisfies Link[],
 };

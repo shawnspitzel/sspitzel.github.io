@@ -2,6 +2,7 @@ import "./style.css";
 import { profile, projects, papers, experience, calligraphy } from "./content";
 import everpureLogo from "./icons/everpure.svg?raw";
 import githubLogo from "./icons/github.svg?raw";
+import iexLogo from "./icons/iex-box.svg?raw";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -11,13 +12,16 @@ const link = (href: string | undefined, text: string) =>
     ? `<a href="${esc(href)}" class="underline decoration-neutral-400 underline-offset-4 hover:decoration-current">${esc(text)}</a>`
     : esc(text);
 
-// Inline markup for prose: **bold**, and {everpure} for the logo icon.
+const proseLogos: Record<string, string> = { everpure: everpureLogo, iex: iexLogo };
+
+// Inline markup for prose: **bold**, and {everpure} or {iex} for the logo icon.
 const rich = (s: string) =>
   esc(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold whitespace-nowrap text-neutral-900">$1</strong>')
     .replace(
-      /\{everpure\}/g,
-      `<span class="mr-1 inline-block h-[1em] align-[-0.125em] [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true">${everpureLogo}</span>`,
+      /\{(everpure|iex)\}/g,
+      (_, name) =>
+        `<span class="mr-1 inline-block h-[1em] align-[-0.125em] [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true">${proseLogos[name]}</span>`,
     );
 
 const section = (id: string, title: string, body: string) => `
@@ -51,15 +55,18 @@ const nav = ["about", "projects", "research", "experience"]
   .join("");
 
 const about = `
-  <div class="space-y-4 leading-relaxed">
-    ${profile.about.map((p) => `<p>${rich(p)}</p>`).join("")}
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+    <img src="profile.jpg" alt="${esc(profile.name)}" width="740" height="740" class="w-68 shrink-0 rounded shadow-md">
+    <div class="space-y-4 leading-relaxed">
+      ${profile.about.map((p) => `<p>${rich(p)}</p>`).join("")}
+    </div>
   </div>
-  <div class="mt-6 grid gap-6 sm:grid-cols-2">
+  <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:gap-10">
     ${profile.interests
       .map(
         (g) => `
       <div>
-        <p class="font-medium text-neutral-900">${esc(g.label)}</p>
+        <p class="text-center font-medium text-neutral-900">${esc(g.label)}</p>
         <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed marker:text-moss">
           ${g.items
             .map((i: string | { text: string; sub: string[] }) =>
@@ -76,11 +83,7 @@ const about = `
       </div>`,
       )
       .join("")}
-  </div>
-  <p class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-    ${profile.links.map((l) => link(l.href, l.label)).join("")}
-    ${link(`mailto:${profile.email}`, "Email")}
-  </p>`;
+  </div>`;
 
 const bracketLink = (href: string | undefined, text: string) =>
   href
@@ -200,14 +203,20 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   ${themeToggle}
   <!-- ${calligraphyMark("left")} -->
   <!-- ${calligraphyMark("right")} -->
-  <div class="mx-auto max-w-[49rem] px-6 py-16 sm:py-24">
-    <header class="mb-16">
-      <h1 class="text-3xl font-medium tracking-tight text-neutral-950">${esc(profile.name)}</h1>
+  <div class="mx-auto max-w-[60.5rem] px-6 py-16 sm:py-24">
+    <header class="mx-auto mb-16 max-w-[46rem]">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+        <h1 class="text-3xl font-medium tracking-tight text-neutral-950">${esc(profile.name)}</h1>
+        <p class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          ${profile.links.map((l) => link(l.href, l.label)).join("")}
+          ${link(`mailto:${profile.email}`, "Email")}
+        </p>
+      </div>
       <p class="mt-1 text-lg text-neutral-500">${esc(profile.tagline)}</p>
-      <nav class="mt-6 flex gap-5 text-base font-medium text-moss">${nav}</nav>
+      <!-- <nav class="mt-6 flex gap-5 text-base font-medium text-moss">${nav}</nav> -->
     </header>
     <main class="space-y-16">
-      ${section("about", "About", about)}
+      <div class="mx-auto max-w-[46rem]">${section("about", "About", about)}</div>
       ${section("projects", "Projects", projectList)}
       ${section("research", "Selected Publications", paperList)}
       ${section("experience", "Experience", jobList)}

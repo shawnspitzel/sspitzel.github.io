@@ -78,12 +78,12 @@ body::before {
 
 .calligraphy-left {
   top: 7rem;
-  left: max(1rem, calc(50vw - 24.5rem - 13rem));
+  left: max(1rem, calc(50vw - 30.25rem - 13rem));
 }
 
 .calligraphy-right {
   bottom: 9rem;
-  right: max(1rem, calc(50vw - 24.5rem - 13rem + 1.5rem));
+  right: max(1rem, calc(50vw - 30.25rem - 13rem + 1.5rem));
 }
 
 .calligraphy-glyph {
@@ -162,7 +162,7 @@ body::before {
   opacity: 0;
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 92rem) {
   .calligraphy-hover {
     z-index: 1;
     pointer-events: auto;
@@ -175,7 +175,7 @@ body::before {
 }
 
 /* With enough room in the margins, put each note on the outer side. */
-@media (min-width: 108rem) {
+@media (min-width: 120rem) {
   .calligraphy-left .calligraphy-note {
     left: auto;
     right: 100%;
