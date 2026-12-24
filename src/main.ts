@@ -28,7 +28,7 @@ const section = (id: string, title: string, body: string) => `
 
 const row = (left: string, right: string) => `
   <li class="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-    <span class="whitespace-nowrap text-sm tabular-nums text-neutral-500">${left}</span>
+    <span class="whitespace-nowrap text-sm tabular-nums text-moss">${left}</span>
     <div>${right}</div>
   </li>`;
 

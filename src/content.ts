@@ -3,6 +3,7 @@
 
 import hqgLogo from "./icons/hqg-logo.svg?raw";
 import everpureLogo from "./icons/everpure.svg?raw";
+import iexLogo from "./icons/iex.svg?raw";
 import mindsLogo from "./icons/minds-logo.svg?raw";
 
 export type Link = { label: string; href: string };
@@ -131,12 +132,19 @@ export const papers: Paper[] = [
 
 export const experience: Job[] = [
   {
+    role: "Incoming Software Engineer Intern",
+    org: "IEX Group",
+    icon: iexLogo,
+    period: "Summer 2027",
+    summary: "joining the options exchange team to work on low-latency c++ trading systems.",
+  },
+  {
     role: "Engineering Lead",
     org: "Husky Quantitative Group",
     icon: hqgLogo,
     period: "Spring 2026 – Present",
     summary:
-      "Lead engineering for a 12-student systematic equities fund running a $50k+ long/short portfolio. Built our backtesting engine and a Redis-backed job scheduler on pre-warmed Docker containers.",
+      "led engineering and systems development for a 12-student systematic equities fund running a $50k+ portfolio.",
   },
    {
     role: "Software Engineer Intern",
@@ -144,15 +152,15 @@ export const experience: Job[] = [
     icon: everpureLogo,
     period: "Summer 2026",
     summary:
-      "Shipped pike, a go controller that surfaces flasharray alerts as kubernetes events on the affected pods, and extended purity//fa's c++ alert suite with low-capacity and qos-throttling detection.",
+      "shipped pike, a go controller that surfaces flasharray alerts as kubernetes events on the affected pods, and extended purity//fa's c++ alert suite with low-capacity and qos-throttling detection.",
   },
  {
     role: "Undergraduate Research Assistant",
     org: "MINDs (Machine Intelligence and Data Science) Lab",
     icon: mindsLogo,
-    period: "Fall 2026 – Present",
+    period: "Fall 2026 – Fall 2027",
     summary:
-      "Co-authored two papers on GNN safety and graph foundation models (KDD '26, ICLR '27 under review). Built a tokenized mixture-of-experts GNN encoder in PyTorch and cut output variance 14% with Lipschitz-regularized heads.",
+      "co-authored two papers on gnn safety and graph foundation models (kdd '26, iclr '27). built a tokenized mixture-of-experts gnn encoder in pytorch and cut output variance 14% with lipschitz-regularized heads.",
   },
 
 ];
