@@ -69,9 +69,9 @@ export const profile = {
 
 export const projects: Project[] = [
    {
-    name: "Husky Quantitative Group",
+    name: "husky quantitative group",
     description:
-      "Engineering lead for UConn's student-run systematic equities fund. Built a backtesting engine 13x faster than QuantConnect's and the AWS platform behind it.",
+      "engineering lead for uconn's student-run systematic equities fund. built a backtesting engine 13x faster than quantconnect's and the aws platform behind it.",
     tags: ["Python", "C++", "Docker", "AWS"],
     image: "projects/hqg.png",
     links: [
@@ -92,17 +92,17 @@ export const projects: Project[] = [
   },
 
   {
-    name: "TriALL: Hierarchical Memory System for Agents",
+    name: "triall: hierarchical memory system for agents",
     description:
-      "A self-learning L1/L2/L3 memory hierarchy for LLM context that treats cache misses as training signal. 2.1x context scaling over sliding window at 91% reconstruction fidelity.",
+      "a self-learning l1/l2/l3 memory hierarchy for llm context that treats cache misses as training signal. 2.1x context scaling over sliding window at 91% reconstruction fidelity.",
     tags: ["Python", "PyTorch"],
     image: "projects/semantic-forgetfulness.svg",
     links: [{ label: "code", href: "https://github.com/shawnspitzel/semantic-forgetfulness" }],
   },
   {
-    name: "Winsynth",
+    name: "winsynth",
     description:
-      "A real-time audio synthesizer written from scratch in C++20 using only Win32 calls, with an ImGui + Direct3D interface you play from the keyboard.",
+      "a real-time audio synthesizer written from scratch in c++20 using only win32 calls, with an imgui + direct3d interface you play from the keyboard.",
     tags: ["C++20", "Win32", "Direct3D"],
     image: "projects/winsynth.svg",
     links: [{ label: "code", href: "https://github.com/shawnspitzel/winsynth" }],

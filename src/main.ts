@@ -135,11 +135,11 @@ const project = (p: (typeof projects)[number]) => {
   const code = p.links?.find((l) => l.label === "code")?.href;
   return `
   <li class="grid gap-1 sm:grid-cols-[16rem_1fr] sm:gap-8">
-    <h3 class="font-semibold text-sky-700">
-      ${site ? `<a href="${esc(site)}" class="hover:underline">${esc(p.name)}</a>` : esc(p.name)}
+    <h3 class="font-semibold text-moss">
+      ${site ? `<a href="${esc(site)}" class="hover:text-moss-dark">${esc(p.name)}</a>` : esc(p.name)}
       ${
         code
-          ? `<a href="${esc(code)}" aria-label="${esc(p.name)} on GitHub" class="ml-0.5 inline-block h-[1em] align-[-0.125em] hover:opacity-70 [&>svg]:h-full [&>svg]:w-auto">${githubLogo}</a>`
+          ? `<a href="${esc(code)}" aria-label="${esc(p.name)} on GitHub" class="ml-0.5 inline-block h-[1em] align-[-0.125em] hover:text-moss-dark [&>svg]:h-full [&>svg]:w-auto">${githubLogo}</a>`
           : ""
       }
     </h3>
