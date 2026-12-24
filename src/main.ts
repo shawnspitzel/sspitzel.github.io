@@ -61,7 +61,7 @@ const about = `
       ${profile.about.map((p) => `<p>${rich(p)}</p>`).join("")}
     </div>
   </div>
-  <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:gap-10">
+  <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:justify-center sm:gap-10">
     ${profile.interests
       .map(
         (g) => `
