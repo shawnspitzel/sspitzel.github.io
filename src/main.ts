@@ -1,6 +1,7 @@
 import "./style.css";
 import { profile, projects, papers, experience, calligraphy } from "./content";
 import everpureLogo from "./icons/everpure.svg?raw";
+import githubLogo from "./icons/github.svg?raw";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -129,20 +130,26 @@ const paper = (p: (typeof papers)[number]) =>
     summary: p.summary,
   });
 
+const project = (p: (typeof projects)[number]) => {
+  const site = p.links?.[0]?.href;
+  const code = p.links?.find((l) => l.label === "code")?.href;
+  return `
+  <li class="grid gap-1 sm:grid-cols-[16rem_1fr] sm:gap-8">
+    <h3 class="font-semibold text-moss">
+      ${site ? `<a href="${esc(site)}" class="hover:text-moss-dark">${esc(p.name)}</a>` : esc(p.name)}
+      ${
+        code
+          ? `<a href="${esc(code)}" aria-label="${esc(p.name)} on GitHub" class="ml-0.5 inline-block h-[1em] align-[-0.125em] hover:text-moss-dark [&>svg]:h-full [&>svg]:w-auto">${githubLogo}</a>`
+          : ""
+      }
+    </h3>
+    <p class="leading-relaxed">${esc(p.description)}</p>
+  </li>`;
+};
+
 const projectList = `
-  <ul class="space-y-10">
-    ${projects
-      .map((p) =>
-        card({
-          title: p.name,
-          image: p.image,
-          authors: p.authors,
-          meta: p.tags.join(" · "),
-          links: p.links ?? [],
-          summary: p.description,
-        }),
-      )
-      .join("")}
+  <ul class="space-y-6">
+    ${projects.map(project).join("")}
   </ul>`;
 
 const paperYears = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);

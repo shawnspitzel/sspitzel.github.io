@@ -69,45 +69,39 @@ export const profile = {
 
 export const projects: Project[] = [
    {
-    name: "Husky Quantitative Group",
+    name: "hqg-backtester",
     description:
-      "Engineering lead for UConn's student-run systematic equities fund. Built a backtesting engine 13x faster than QuantConnect's and the AWS platform behind it.",
-    tags: ["Python", "C++", "Docker", "AWS"],
+      "a backtesting service for husky quantitative group, 13x faster than quantconnect's. validates and executes trading strategies on historical data in containerized sandboxes.",
+    tags: ["Python", "FastAPI", "Docker"],
     image: "projects/hqg.png",
-    links: [
-      { label: "site", href: "https://uconnquant.com/" },
-      { label: "code", href: "https://github.com/Husky-Quantitative-Group" },
-    ],
+    links: [{ label: "code", href: "https://github.com/Husky-Quantitative-Group/hqg-backtester" }],
   },
- {
-    name: "CodeShuffler 2.0",
+  {
+    name: "plex - file explorer",
     description:
-      "Turns code into shuffled, paper-based exam questions with partial-credit scoring and multi-version exams. Published at ASEE 2026.",
-    tags: ["Python", "PyQt"],
-    image: "papers/codeshuffler.png",
-    links: [
-      { label: "paper", href: "https://nemo.asee.org/public/conferences/374/papers/50733/view" },
-      { label: "code", href: "https://github.com/hasanbaig/CodeShuffler" },
-    ],
+      "a cross-platform file explorer written in c++20 supporting instant system-wide search, folder snapshots, and peer-to-peer file sharing.",
+    tags: ["C++20", "Qt"],
+    links: [{ label: "code", href: "https://github.com/shawnspitzel/plex" }],
   },
 
   {
-    name: "TriALL: Hierarchical Memory System for Agents",
+    name: "winsynth",
     description:
-      "A self-learning L1/L2/L3 memory hierarchy for LLM context that treats cache misses as training signal. 2.1x context scaling over sliding window at 91% reconstruction fidelity.",
-    tags: ["Python", "PyTorch"],
-    image: "projects/semantic-forgetfulness.svg",
-    links: [{ label: "code", href: "https://github.com/shawnspitzel/semantic-forgetfulness" }],
-  },
-  {
-    name: "Winsynth",
-    description:
-      "A real-time audio synthesizer written from scratch in C++20 using only Win32 calls, with an ImGui + Direct3D interface you play from the keyboard.",
+      "a real-time audio synthesizer written from scratch in c++20 using only win32 calls, with an imgui + direct3d interface for keyboard playing.",
     tags: ["C++20", "Win32", "Direct3D"],
     image: "projects/winsynth.svg",
     links: [{ label: "code", href: "https://github.com/shawnspitzel/winsynth" }],
   },
-];
+    {
+    name: "triall: agentic memory system",
+    description:
+      "a self-learning l1/l2/l3 memory hierarchy for llms that condenses, evicts, and reconstructs context based on relevance, using soft-token embeddings scored by semantic salience.",
+        
+    tags: ["Python", "PyTorch"],
+    image: "projects/semantic-forgetfulness.svg",
+    links: [{ label: "code", href: "https://github.com/shawnspitzel/semantic-forgetfulness" }],
+  },
+  ];
 
 export const papers: Paper[] = [
   {
