@@ -18,6 +18,8 @@ html {
   --vignette-corner: #e3d8c6;
   --vignette-top: #efe8dc;
   --grain-opacity: 0.33;
+  --ink-left: 0.18;
+  --ink-right: 0.13;
 }
 
 /* Dark theme: swap the palette in place so the existing utility classes
@@ -39,6 +41,8 @@ html.dark {
   --vignette-corner: #232a20;
   --vignette-top: #1e211a;
   --grain-opacity: 0.1;
+  --ink-left: 0.45;
+  --ink-right: 0.3;
 }
 
 /* Top-only vignette: darkest in the top corners, softer across the top
@@ -83,7 +87,7 @@ body::before {
 
 .calligraphy-right {
   bottom: 9rem;
-  right: max(1rem, calc(50vw - 30.25rem - 13rem + 1.5rem));
+  right: max(1rem, calc(50vw - 30.25rem - 13rem));
 }
 
 .calligraphy-glyph {
@@ -94,19 +98,24 @@ body::before {
   font-size: clamp(8rem, 13vw, 13rem);
   line-height: 1;
   color: #9c8058;
-  opacity: 0.13;
-  filter: blur(0.6px);
+  opacity: var(--ink-left);
+  filter: url(#inner-shadow) blur(0.6px);
 }
 
 /* 肖恩 fades in top-down, like the vignette softens 李 at the top */
 .calligraphy-right .calligraphy-glyph {
+  opacity: var(--ink-right);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 65%);
   mask-image: linear-gradient(to bottom, transparent, #000 65%);
 }
 
 .calligraphy-note {
+  display: none;
   position: absolute;
-  top: 50%;
+  top: 100%;
+  left: 50%;
+  margin-top: 0.75rem;
+  transform: translateX(-50%);
   width: 15rem;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
@@ -116,7 +125,6 @@ body::before {
   line-height: 1.6;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-50%);
   transition: opacity 0.2s, visibility 0.2s;
 }
 
@@ -129,29 +137,11 @@ body::before {
 .calligraphy-note::before {
   content: "";
   position: absolute;
-  top: 50%;
+  bottom: 100%;
+  left: 50%;
   border: 0.4rem solid transparent;
-  transform: translateY(-50%);
-}
-
-.calligraphy-left .calligraphy-note {
-  left: 100%;
-  margin-left: 0.75rem;
-}
-
-.calligraphy-left .calligraphy-note::before {
-  right: 100%;
-  border-right-color: rgb(62 50 36 / 0.92);
-}
-
-.calligraphy-right .calligraphy-note {
-  right: 100%;
-  margin-right: 0.75rem;
-}
-
-.calligraphy-right .calligraphy-note::before {
-  left: 100%;
-  border-left-color: rgb(62 50 36 / 0.92);
+  border-bottom-color: rgb(62 50 36 / 0.92);
+  transform: translateX(-50%);
 }
 
 /* Invisible copy of each mark layered above the content so it can be
@@ -168,39 +158,12 @@ body::before {
     pointer-events: auto;
   }
 
+  .calligraphy-note {
+    display: block;
+  }
+
   .calligraphy-hover:hover .calligraphy-note {
     opacity: 1;
     visibility: visible;
-  }
-}
-
-/* With enough room in the margins, put each note on the outer side. */
-@media (min-width: 120rem) {
-  .calligraphy-left .calligraphy-note {
-    left: auto;
-    right: 100%;
-    margin-left: 0;
-    margin-right: 0.75rem;
-  }
-
-  .calligraphy-left .calligraphy-note::before {
-    right: auto;
-    left: 100%;
-    border-right-color: transparent;
-    border-left-color: rgb(62 50 36 / 0.92);
-  }
-
-  .calligraphy-right .calligraphy-note {
-    right: auto;
-    left: 100%;
-    margin-right: 0;
-    margin-left: 0.75rem;
-  }
-
-  .calligraphy-right .calligraphy-note::before {
-    left: auto;
-    right: 100%;
-    border-left-color: transparent;
-    border-right-color: rgb(62 50 36 / 0.92);
   }
 }

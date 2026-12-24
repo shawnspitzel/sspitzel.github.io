@@ -201,10 +201,23 @@ const themeToggle = `
     <svg ${iconAttrs} class="hidden h-5 w-5 dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
   </button>`;
 
+const innerShadow = `
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <filter id="inner-shadow" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceGraphic" result="fill"><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feComponentTransfer in="SourceAlpha"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+      <feGaussianBlur stdDeviation="3"/>
+      <feOffset dx="4" dy="5"/>
+      <feComposite in2="SourceAlpha" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="fill"/><feMergeNode in="shadow"/></feMerge>
+    </filter>
+  </svg>`;
+
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+  ${innerShadow}
   ${themeToggle}
-  <!-- ${calligraphyMark("left")} -->
-  <!-- ${calligraphyMark("right")} -->
+  ${calligraphyMark("left")}
+  ${calligraphyMark("right")}
   <div class="mx-auto max-w-[60.5rem] px-6 py-16 sm:py-24">
     <header class="mx-auto mb-16 max-w-[46rem]">
       <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
