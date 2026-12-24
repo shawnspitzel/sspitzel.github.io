@@ -167,7 +167,7 @@ const jobList = `
     ${experience
       .map((j) =>
         row(
-          esc(j.period),
+          `${esc(j.period)}<span class="block text-neutral-500">${esc(j.location)}</span>`,
           `<h3 class="font-medium text-neutral-900">${
              j.icon
                ? `<span class="mr-2 inline-block h-[1em] align-[-0.125em] [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true">${j.icon}</span>`

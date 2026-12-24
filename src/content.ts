@@ -33,6 +33,7 @@ export type Job = {
   org: string;
   icon?: string; // inline SVG markup for the small logo shown before the org name
   period: string; // e.g. "Spring '26 – Present"
+  location: string;
   summary: string;
 };
 
@@ -141,6 +142,7 @@ export const experience: Job[] = [
     org: "IEX Group",
     icon: iexLogo,
     period: "Summer 2027",
+    location: "New York, NY",
     summary: "joining the options exchange team to work on low-latency c++ trading systems.",
   },
   {
@@ -148,6 +150,7 @@ export const experience: Job[] = [
     org: "Husky Quantitative Group",
     icon: hqgLogo,
     period: "Spring 2026 – Present",
+    location: "Storrs, CT",
     summary:
       "led engineering and systems development for a 12-student systematic equities fund running a $50k+ portfolio.",
   },
@@ -156,6 +159,7 @@ export const experience: Job[] = [
     org: "Everpure (f.k.a Pure Storage)",
     icon: everpureLogo,
     period: "Summer 2026",
+    location: "Santa Clara, CA",
     summary:
       "shipped pike, a go controller that surfaces flasharray alerts as kubernetes events on the affected pods, and extended purity//fa's c++ alert suite with low-capacity and qos-throttling detection.",
   },
@@ -164,6 +168,7 @@ export const experience: Job[] = [
     org: "MINDs (Machine Intelligence and Data Science) Lab",
     icon: mindsLogo,
     period: "Fall 2026 – Fall 2027",
+    location: "Storrs, CT",
     summary:
       "co-authored two papers on gnn safety and graph foundation models (kdd '26, iclr '27). built a tokenized mixture-of-experts gnn encoder in pytorch and cut output variance 14% with lipschitz-regularized heads.",
   },
