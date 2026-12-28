@@ -491,6 +491,7 @@ const rest = () => {
 
 window.addEventListener("pointermove", (e) => {
   const target = e.target as Element;
+  if (target === root) return; // the browser reports the root while pages crossfade
   if (!dial.contains(target)) return rest();
   pointAt(target.closest<SVGAElement>(".watch-tab")?.dataset.tab ?? null);
   const box = dial.getBoundingClientRect();

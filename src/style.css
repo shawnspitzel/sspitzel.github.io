@@ -183,6 +183,16 @@ body::before {
 .watch-drawing {
   z-index: 0;
   pointer-events: none;
+  view-transition-name: watch;
+}
+
+/* Swap the watch instantly between pages so it never fades. */
+::view-transition-old(watch) {
+  display: none;
+}
+
+::view-transition-new(watch) {
+  animation: none;
 }
 
 /* The upper band fades at the top of the page and the lower band at the bottom,
