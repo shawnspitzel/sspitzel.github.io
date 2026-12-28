@@ -285,7 +285,7 @@ body::before {
   fill: var(--color-beige);
 }
 
-/* sidebar #1: only the text moves; the link stays still so hover never flickers. */
+/* sidebar #1: only the text moves; the link stays still so hover never flickers.
 .tab-text {
   display: block;
   pointer-events: none;
@@ -295,12 +295,7 @@ body::before {
 
 .tab:is(:hover, :focus-visible) .tab-text {
   scale: 1.12;
-}
-
-html[data-sidebar="watch"] .sidebar-tabs,
-html[data-sidebar="tabs"] .sidebar-watch {
-  display: none;
-}
+} */
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

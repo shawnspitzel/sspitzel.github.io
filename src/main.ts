@@ -41,17 +41,20 @@ const row = (left: string, right: string) => `
 const page = document.body.dataset.page;
 
 // sidebar #1: tab links
-const nav = [
-  { label: "home", href: "./" },
-  { label: "projects", href: "projects.html" },
-  { label: "research", href: "research.html" },
-  { label: "resume", href: "resume.html" },
-]
-  .map(
-    (t) =>
-      `<a href="${t.href}" ${t.label === page ? 'aria-current="page"' : ""} class="tab hover:text-moss-dark aria-[current=page]:font-medium aria-[current=page]:text-moss"><span class="tab-text">${t.label}</span></a>`,
-  )
-  .join("");
+// const nav = [
+//   { label: "home", href: "./" },
+//   { label: "projects", href: "projects.html" },
+//   { label: "research", href: "research.html" },
+//   { label: "resume", href: "resume.html" },
+// ]
+//   .map(
+//     (t) =>
+//       `<a href="${t.href}" ${t.label === page ? 'aria-current="page"' : ""} class="tab hover:text-moss-dark aria-[current=page]:font-medium aria-[current=page]:text-moss"><span class="tab-text">${t.label}</span></a>`,
+//   )
+//   .join("");
+//
+// goes in the header next to tabRow:
+// <nav aria-label="Main" class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-neutral-500 xl:fixed xl:right-20 xl:top-1/2 xl:z-10 xl:mt-0 xl:-translate-y-1/2 xl:flex-col xl:items-end xl:gap-24">${nav}</nav>
 
 // sidebar #2: watch
 const watchTabs = [
@@ -64,7 +67,7 @@ const watchTabs = [
 const current = (label: string) => (label === page ? 'aria-current="page"' : "");
 
 const tabRow = `
-  <nav aria-label="Main" class="sidebar-watch mt-8 flex flex-wrap gap-x-8 gap-y-3 text-neutral-500 min-[85rem]:hidden">
+  <nav aria-label="Main" class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-neutral-500 min-[85rem]:hidden">
     ${watchTabs.map((t) => `<a href="${t.href}" ${current(t.label)} class="hover:text-moss-dark aria-[current=page]:font-medium aria-[current=page]:text-moss">${t.label}</a>`).join("")}
   </nav>`;
 
@@ -129,7 +132,7 @@ const watchLink = (t: (typeof watchTabs)[number]) => `
     </a>`;
 
 const watch = `
-  <div class="watch watch-drawing sidebar-watch hidden min-[85rem]:block" aria-hidden="true">
+  <div class="watch watch-drawing hidden min-[85rem]:block" aria-hidden="true">
     <svg viewBox="-125 -330 250 660">
       <g class="watch-band"><path id="band-links" class="watch-line"/><path id="band-hairs" class="watch-hair"/></g>
       <g class="watch-case-body">
@@ -159,7 +162,7 @@ const watch = `
       </g>
     </svg>
   </div>
-  <nav aria-label="Main" class="watch watch-links sidebar-watch hidden min-[85rem]:block">
+  <nav aria-label="Main" class="watch watch-links hidden min-[85rem]:block">
     <svg viewBox="-125 -330 250 660">${watchTabs.map(watchLink).join("")}</svg>
   </nav>`;
 
@@ -343,12 +346,6 @@ const themeToggle = `
     <svg ${iconAttrs} class="hidden h-5 w-5 dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
   </button>`;
 
-const sidebarToggle = `
-  <button id="sidebar-toggle" type="button" aria-label="Switch sidebar style" title="Switch sidebar style" class="fixed right-14 top-4 z-10 hidden rounded-full p-2 text-neutral-500 transition-colors hover:text-moss-dark xl:block">
-    <svg ${iconAttrs} class="sidebar-watch h-5 w-5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    <svg ${iconAttrs} class="sidebar-tabs h-5 w-5"><circle cx="12" cy="12" r="6"/><path d="M12 10v2l1 1M16.1 7.7l-.8-4A2 2 0 0 0 13.3 2h-2.7a2 2 0 0 0-2 1.6l-.8 4.1M7.9 16.4l.8 4a2 2 0 0 0 2 1.6h2.7a2 2 0 0 0 2-1.6l.8-4"/></svg>
-  </button>`;
-
 const innerShadow = `
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <filter id="inner-shadow" color-interpolation-filters="sRGB">
@@ -406,7 +403,6 @@ const content =
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   ${innerShadow}
   ${themeToggle}
-  ${sidebarToggle}
   ${watch}
   ${calligraphyMark("top")}
   ${calligraphyMark("bottom")}
@@ -420,7 +416,6 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
         </p>
       </div>
       <p class="mt-1 text-lg text-neutral-500">${esc(profile.tagline)}</p>
-      <nav aria-label="Main" class="sidebar-tabs mt-8 flex flex-wrap gap-x-8 gap-y-3 text-neutral-500 xl:fixed xl:right-20 xl:top-1/2 xl:z-10 xl:mt-0 xl:-translate-y-1/2 xl:flex-col xl:items-end xl:gap-24">${nav}</nav>
       ${tabRow}
     </header>
     <main class="space-y-16">${content}
@@ -428,18 +423,6 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   </div>`;
 
 const root = document.documentElement;
-root.dataset.sidebar = "watch";
-try {
-  if (localStorage.getItem("sidebar") === "tabs") root.dataset.sidebar = "tabs";
-} catch {}
-
-document.querySelector("#sidebar-toggle")!.addEventListener("click", () => {
-  const sidebar = root.dataset.sidebar === "watch" ? "tabs" : "watch";
-  root.dataset.sidebar = sidebar;
-  try {
-    localStorage.setItem("sidebar", sidebar);
-  } catch {}
-});
 
 document.querySelector("#theme-toggle")!.addEventListener("click", () => {
   const dark = document.documentElement.classList.toggle("dark");
@@ -588,79 +571,78 @@ window.addEventListener("pageswap", () => {
   } catch {}
 });
 
-
 // sidebar #1: hover physics, carried across page changes
-type TabMotion = { angle: number; speed: number; scale: string };
-
-const floatTab = (tab: HTMLElement, saved?: TabMotion) => {
-  const text = tab.querySelector<HTMLElement>(".tab-text")!;
-  const stiffness = 6;
-  const damping = 1.2;
-  const waterDrag = 0.08;
-  const cursorDrag = 0.001;
-  const degrees = 180 / Math.PI;
-  let angle = saved?.angle ?? 0;
-  let speed = saved?.speed ?? 0;
-  let last = 0;
-  let lastMove = 0;
-  let frame = 0;
-
-  const inertia = () => (tab.offsetWidth / 56) ** 3;
-
-  const step = (now: number) => {
-    const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 30));
-    last = now;
-    const torque = -stiffness * angle - damping * speed - waterDrag * speed * Math.abs(speed);
-    speed += (torque / inertia()) * dt;
-    angle += speed * dt;
-    const settled = Math.abs(angle) < 0.01 && Math.abs(speed) < 0.01;
-    if (settled) angle = speed = 0;
-    text.style.rotate = `${angle}deg`;
-    frame = settled ? 0 : requestAnimationFrame(step);
-  };
-
-  const start = () => {
-    if (frame) return;
-    last = performance.now();
-    frame = requestAnimationFrame(step);
-  };
-
-  tab.addEventListener("pointermove", (e) => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const { offsetWidth: width, offsetHeight: height } = tab;
-    const x = e.offsetX - width / 2;
-    const y = e.offsetY - height / 2;
-    const dx = Math.max(-width, Math.min(width, e.movementX));
-    const dy = Math.max(-height, Math.min(height, e.movementY));
-    const dt = Math.min((e.timeStamp - lastMove) / 1000, 1 / 60);
-    lastMove = e.timeStamp;
-    const cursorSweep = (x * dy - y * dx) * degrees;
-    const textSweep = speed * (x * x + y * y) * dt;
-    speed += (cursorDrag * (cursorSweep - textSweep)) / inertia();
-    start();
-  });
-
-  if (saved) {
-    text.style.rotate = `${angle}deg`;
-    text.style.scale = saved.scale;
-    const release = () => (text.style.scale = "");
-    setTimeout(() => window.addEventListener("pointermove", release, { once: true }), 400);
-    start();
-  }
-
-  return (): TabMotion => ({ angle, speed, scale: getComputedStyle(text).scale });
-};
-
-let savedMotion: TabMotion[] = [];
-try {
-  savedMotion = JSON.parse(sessionStorage.getItem("tab-motion") ?? "[]");
-  sessionStorage.removeItem("tab-motion");
-} catch {}
-
-const tabMotions = Array.from(document.querySelectorAll<HTMLElement>(".tab"), (tab, i) => floatTab(tab, savedMotion[i]));
-
-window.addEventListener("pageswap", () => {
-  try {
-    sessionStorage.setItem("tab-motion", JSON.stringify(tabMotions.map((motion) => motion())));
-  } catch {}
-});
+// type TabMotion = { angle: number; speed: number; scale: string };
+//
+// const floatTab = (tab: HTMLElement, saved?: TabMotion) => {
+//   const text = tab.querySelector<HTMLElement>(".tab-text")!;
+//   const stiffness = 6;
+//   const damping = 1.2;
+//   const waterDrag = 0.08;
+//   const cursorDrag = 0.001;
+//   const degrees = 180 / Math.PI;
+//   let angle = saved?.angle ?? 0;
+//   let speed = saved?.speed ?? 0;
+//   let last = 0;
+//   let lastMove = 0;
+//   let frame = 0;
+//
+//   const inertia = () => (tab.offsetWidth / 56) ** 3;
+//
+//   const step = (now: number) => {
+//     const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 30));
+//     last = now;
+//     const torque = -stiffness * angle - damping * speed - waterDrag * speed * Math.abs(speed);
+//     speed += (torque / inertia()) * dt;
+//     angle += speed * dt;
+//     const settled = Math.abs(angle) < 0.01 && Math.abs(speed) < 0.01;
+//     if (settled) angle = speed = 0;
+//     text.style.rotate = `${angle}deg`;
+//     frame = settled ? 0 : requestAnimationFrame(step);
+//   };
+//
+//   const start = () => {
+//     if (frame) return;
+//     last = performance.now();
+//     frame = requestAnimationFrame(step);
+//   };
+//
+//   tab.addEventListener("pointermove", (e) => {
+//     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+//     const { offsetWidth: width, offsetHeight: height } = tab;
+//     const x = e.offsetX - width / 2;
+//     const y = e.offsetY - height / 2;
+//     const dx = Math.max(-width, Math.min(width, e.movementX));
+//     const dy = Math.max(-height, Math.min(height, e.movementY));
+//     const dt = Math.min((e.timeStamp - lastMove) / 1000, 1 / 60);
+//     lastMove = e.timeStamp;
+//     const cursorSweep = (x * dy - y * dx) * degrees;
+//     const textSweep = speed * (x * x + y * y) * dt;
+//     speed += (cursorDrag * (cursorSweep - textSweep)) / inertia();
+//     start();
+//   });
+//
+//   if (saved) {
+//     text.style.rotate = `${angle}deg`;
+//     text.style.scale = saved.scale;
+//     const release = () => (text.style.scale = "");
+//     setTimeout(() => window.addEventListener("pointermove", release, { once: true }), 400);
+//     start();
+//   }
+//
+//   return (): TabMotion => ({ angle, speed, scale: getComputedStyle(text).scale });
+// };
+//
+// let savedMotion: TabMotion[] = [];
+// try {
+//   savedMotion = JSON.parse(sessionStorage.getItem("tab-motion") ?? "[]");
+//   sessionStorage.removeItem("tab-motion");
+// } catch {}
+//
+// const tabMotions = Array.from(document.querySelectorAll<HTMLElement>(".tab"), (tab, i) => floatTab(tab, savedMotion[i]));
+//
+// window.addEventListener("pageswap", () => {
+//   try {
+//     sessionStorage.setItem("tab-motion", JSON.stringify(tabMotions.map((motion) => motion())));
+//   } catch {}
+// });
