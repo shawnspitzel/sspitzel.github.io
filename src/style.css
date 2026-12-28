@@ -167,3 +167,144 @@ body::before {
     visibility: visible;
   }
 }
+
+/* sidebar #2: watch, in the right margin. */
+.watch {
+  --watch-width: clamp(9.2rem, calc(43.4vw - 28.7rem), 12.5rem);
+  position: fixed;
+  top: 50%;
+  right: calc((50vw - 28.75rem - var(--watch-width)) / 4);
+  width: var(--watch-width);
+  translate: 0 -50%;
+  color: var(--color-neutral-800);
+}
+
+/* The drawing sits just above the page gradient. Invisible links are layered
+   on top to be clicked. */
+.watch-drawing {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* The upper band fades at the top of the page and the lower band at the bottom,
+   mirroring each other. The case, from 33% to 67%, never fades. */
+.watch-drawing svg {
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / calc(1 - 0.85 * var(--fade-top, 0))) var(--band-tip, 0%),
+    #000 33% 67%,
+    rgb(0 0 0 / calc(1 - 0.85 * var(--fade-bottom, 0))) calc(100% - var(--band-tip, 0%))
+  );
+}
+
+.watch-links {
+  z-index: 10;
+}
+
+/* Let the cursor reach the watch while pages crossfade. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* A slight blur softens the outline so it sits closer to the calligraphy. */
+.watch-case-body,
+.watch-band {
+  filter: blur(0.7px);
+}
+
+.watch-case-body {
+  opacity: 0.6;
+}
+
+.watch-band {
+  opacity: 0.35;
+}
+
+.watch svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.watch-case {
+  stroke: currentColor;
+  stroke-width: 2.75;
+}
+
+.watch-line {
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.watch-hair {
+  stroke: var(--color-neutral-500);
+  stroke-width: 0.7;
+}
+
+.watch-mark {
+  stroke: var(--color-moss);
+  stroke-width: 3.5;
+}
+
+.watch-track {
+  opacity: 0.45;
+}
+
+.watch-tab {
+  outline: none;
+}
+
+.watch-label {
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--color-neutral-500);
+  transition: fill 0.2s;
+}
+
+.watch-label.is-pointed {
+  fill: var(--color-neutral-950);
+}
+
+.watch-hands {
+  opacity: 0.8;
+  fill: currentColor;
+}
+
+.watch-second {
+  opacity: 0.4;
+  stroke: var(--color-moss);
+  stroke-width: 1.3;
+}
+
+.watch-counterweight {
+  stroke-width: 3;
+}
+
+.watch-pin {
+  fill: var(--color-beige);
+}
+
+/* sidebar #1: only the text moves; the link stays still so hover never flickers. */
+.tab-text {
+  display: block;
+  pointer-events: none;
+  transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: rotate, scale;
+}
+
+.tab:is(:hover, :focus-visible) .tab-text {
+  scale: 1.12;
+}
+
+html[data-sidebar="watch"] .sidebar-tabs,
+html[data-sidebar="tabs"] .sidebar-watch {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
