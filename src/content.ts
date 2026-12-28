@@ -213,7 +213,7 @@ export const experience: Job[] = [
     role: "Undergraduate Research Assistant",
     org: "MINDs (Machine Intelligence and Data Science) Lab",
     icon: mindsLogo,
-    period: "Fall 2026 – Fall 2027",
+    period: "Fall 2025 – Fall 2026",
     location: "Storrs, CT",
     summary:
       "co-authored two papers on gnn safety and graph foundation models (kdd '26, iclr '27). built a tokenized mixture-of-experts gnn encoder in pytorch and cut output variance 14% with lipschitz-regularized heads.",
