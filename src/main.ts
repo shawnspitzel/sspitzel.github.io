@@ -322,7 +322,7 @@ const jobList = (jobs: Job[]) => `
       .join("")}
   </ul>`;
 
-const calligraphyMark = (side: "left" | "right") => `
+const calligraphyMark = (side: "top" | "bottom") => `
   <div class="calligraphy calligraphy-${side}" aria-hidden="true">
     <span class="calligraphy-glyph">${esc(calligraphy[side].text)}</span>
   </div>
@@ -408,8 +408,8 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   ${themeToggle}
   ${sidebarToggle}
   ${watch}
-  ${calligraphyMark("left")}
-  ${calligraphyMark("right")}
+  ${calligraphyMark("top")}
+  ${calligraphyMark("bottom")}
   <div class="mx-auto max-w-[60.5rem] px-6 py-16 sm:py-24">
     <header class="mx-auto mb-16 max-w-[46rem]">
       <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
